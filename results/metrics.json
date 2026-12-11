@@ -1,0 +1,393 @@
+{
+  "experiment": {
+    "seed": 42,
+    "n_transactions": 200000,
+    "target_fraud_rate": 0.01,
+    "split": "chronological 60% train / 20% validation / 20% test",
+    "fpr_budget_for_threshold_selection": 0.02,
+    "champion_selection_rule": "highest validation PR-AUC (average precision)"
+  },
+  "dataset": {
+    "rows": 200000,
+    "fraud_count": 1976,
+    "fraud_rate": 0.00988,
+    "train": {
+      "rows": 120000,
+      "fraud_count": 1172,
+      "fraud_rate": 0.009766666666666667,
+      "start": "2025-01-01 00:03:06.951261044",
+      "end": "2025-04-19 06:43:51.782897804"
+    },
+    "validation": {
+      "rows": 40000,
+      "fraud_count": 397,
+      "fraud_rate": 0.009925,
+      "start": "2025-04-19 06:44:08.491812181",
+      "end": "2025-05-25 03:55:27.032944512"
+    },
+    "test": {
+      "rows": 40000,
+      "fraud_count": 407,
+      "fraud_rate": 0.010175,
+      "start": "2025-05-25 03:55:51.224308690",
+      "end": "2025-06-29 19:54:44.721715804"
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "validation_ranking": {
+        "roc_auc": 0.9413972086052305,
+        "pr_auc_average_precision": 0.2739666707465088,
+        "brier_score": 0.008271594193969282
+      },
+      "test_ranking": {
+        "roc_auc": 0.9255034844406703,
+        "pr_auc_average_precision": 0.26830923144974045,
+        "brier_score": 0.00849854473805231
+      },
+      "validation_operating_point": {
+        "threshold": 0.07695176904914193,
+        "true_positive": 200,
+        "false_positive": 780,
+        "true_negative": 38823,
+        "false_negative": 197,
+        "precision": 0.20408163265306123,
+        "recall": 0.5037783375314862,
+        "false_positive_rate": 0.019695477615332174,
+        "accuracy": 0.975575,
+        "balanced_accuracy": 0.742041429958077,
+        "alert_rate": 0.0245
+      },
+      "locked_threshold": 0.07695176904914193,
+      "test_at_locked_threshold": {
+        "threshold": 0.07695176904914193,
+        "true_positive": 210,
+        "false_positive": 799,
+        "true_negative": 38794,
+        "false_negative": 197,
+        "precision": 0.20812685827552033,
+        "recall": 0.515970515970516,
+        "false_positive_rate": 0.020180334907685702,
+        "accuracy": 0.9751,
+        "balanced_accuracy": 0.7478950905314152,
+        "alert_rate": 0.025225
+      },
+      "test_calibration_bins": [
+        {
+          "bin": 1,
+          "lower_edge": 3.325885102648652e-07,
+          "upper_edge": 9.716384131916546e-05,
+          "count": 4000,
+          "mean_predicted_probability": 4.760770101176352e-05,
+          "observed_fraud_rate": 0.00025
+        },
+        {
+          "bin": 2,
+          "lower_edge": 9.716384131916546e-05,
+          "upper_edge": 0.00023660303368009249,
+          "count": 4000,
+          "mean_predicted_probability": 0.00016041148005897535,
+          "observed_fraud_rate": 0.0005
+        },
+        {
+          "bin": 3,
+          "lower_edge": 0.00023660303368009249,
+          "upper_edge": 0.00044990968898287923,
+          "count": 4000,
+          "mean_predicted_probability": 0.0003351148299851497,
+          "observed_fraud_rate": 0.001
+        },
+        {
+          "bin": 4,
+          "lower_edge": 0.00044990968898287923,
+          "upper_edge": 0.0007887960772986181,
+          "count": 4000,
+          "mean_predicted_probability": 0.0006055628417875663,
+          "observed_fraud_rate": 0.0005
+        },
+        {
+          "bin": 5,
+          "lower_edge": 0.0007887960772986181,
+          "upper_edge": 0.0013229140899892924,
+          "count": 4000,
+          "mean_predicted_probability": 0.0010314704130234289,
+          "observed_fraud_rate": 0.0005
+        },
+        {
+          "bin": 6,
+          "lower_edge": 0.0013229140899892924,
+          "upper_edge": 0.0022535565679679737,
+          "count": 4000,
+          "mean_predicted_probability": 0.0017432755858188718,
+          "observed_fraud_rate": 0.00175
+        },
+        {
+          "bin": 7,
+          "lower_edge": 0.0022535565679679737,
+          "upper_edge": 0.003910875267511096,
+          "count": 4000,
+          "mean_predicted_probability": 0.002985053014934226,
+          "observed_fraud_rate": 0.00325
+        },
+        {
+          "bin": 8,
+          "lower_edge": 0.003910875267511096,
+          "upper_edge": 0.007615180467236216,
+          "count": 4000,
+          "mean_predicted_probability": 0.0054979486983487875,
+          "observed_fraud_rate": 0.0025
+        },
+        {
+          "bin": 9,
+          "lower_edge": 0.007615180467236216,
+          "upper_edge": 0.018987740760348374,
+          "count": 4000,
+          "mean_predicted_probability": 0.011935502523032401,
+          "observed_fraud_rate": 0.012
+        },
+        {
+          "bin": 10,
+          "lower_edge": 0.018987740760348374,
+          "upper_edge": 0.9818500767774981,
+          "count": 4000,
+          "mean_predicted_probability": 0.07509138754533934,
+          "observed_fraud_rate": 0.0795
+        }
+      ]
+    },
+    "hist_gradient_boosting": {
+      "validation_ranking": {
+        "roc_auc": 0.9368742960278751,
+        "pr_auc_average_precision": 0.2484660092223314,
+        "brier_score": 0.008416116944024513
+      },
+      "test_ranking": {
+        "roc_auc": 0.917118908481018,
+        "pr_auc_average_precision": 0.23059663108457684,
+        "brier_score": 0.008755350991359382
+      },
+      "validation_operating_point": {
+        "threshold": 0.06456354534147493,
+        "true_positive": 194,
+        "false_positive": 786,
+        "true_negative": 38817,
+        "false_negative": 203,
+        "precision": 0.19795918367346937,
+        "recall": 0.48866498740554154,
+        "false_positive_rate": 0.019846981289296267,
+        "accuracy": 0.975275,
+        "balanced_accuracy": 0.7344090030581226,
+        "alert_rate": 0.0245
+      },
+      "locked_threshold": 0.06456354534147493,
+      "test_at_locked_threshold": {
+        "threshold": 0.06456354534147493,
+        "true_positive": 201,
+        "false_positive": 857,
+        "true_negative": 38736,
+        "false_negative": 206,
+        "precision": 0.1899810964083176,
+        "recall": 0.49385749385749383,
+        "false_positive_rate": 0.02164524032025863,
+        "accuracy": 0.973425,
+        "balanced_accuracy": 0.7361061267686176,
+        "alert_rate": 0.02645
+      },
+      "test_calibration_bins": [
+        {
+          "bin": 1,
+          "lower_edge": 0.00015708712744950593,
+          "upper_edge": 0.0004132632198608821,
+          "count": 4000,
+          "mean_predicted_probability": 0.0003265125597492189,
+          "observed_fraud_rate": 0.00025
+        },
+        {
+          "bin": 2,
+          "lower_edge": 0.0004132632198608821,
+          "upper_edge": 0.0005823920283340609,
+          "count": 4000,
+          "mean_predicted_probability": 0.0004958678171632997,
+          "observed_fraud_rate": 0.00075
+        },
+        {
+          "bin": 3,
+          "lower_edge": 0.0005823920283340609,
+          "upper_edge": 0.0007978554805414256,
+          "count": 4000,
+          "mean_predicted_probability": 0.0006847590042880597,
+          "observed_fraud_rate": 0.00075
+        },
+        {
+          "bin": 4,
+          "lower_edge": 0.0007978554805414256,
+          "upper_edge": 0.0010868912333894514,
+          "count": 4000,
+          "mean_predicted_probability": 0.0009324509123093007,
+          "observed_fraud_rate": 0.00075
+        },
+        {
+          "bin": 5,
+          "lower_edge": 0.0010868912333894514,
+          "upper_edge": 0.0015086494855074454,
+          "count": 4000,
+          "mean_predicted_probability": 0.0012841534887349823,
+          "observed_fraud_rate": 0.00125
+        },
+        {
+          "bin": 6,
+          "lower_edge": 0.0015086494855074454,
+          "upper_edge": 0.0021687286406706493,
+          "count": 4000,
+          "mean_predicted_probability": 0.001810416045530471,
+          "observed_fraud_rate": 0.0025
+        },
+        {
+          "bin": 7,
+          "lower_edge": 0.0021687286406706493,
+          "upper_edge": 0.0033436515384303043,
+          "count": 4000,
+          "mean_predicted_probability": 0.00270314840842096,
+          "observed_fraud_rate": 0.00225
+        },
+        {
+          "bin": 8,
+          "lower_edge": 0.0033436515384303043,
+          "upper_edge": 0.005901991429494315,
+          "count": 4000,
+          "mean_predicted_probability": 0.004429172454872987,
+          "observed_fraud_rate": 0.00375
+        },
+        {
+          "bin": 9,
+          "lower_edge": 0.005901991429494315,
+          "upper_edge": 0.01423301600080919,
+          "count": 4000,
+          "mean_predicted_probability": 0.009133510899664334,
+          "observed_fraud_rate": 0.01125
+        },
+        {
+          "bin": 10,
+          "lower_edge": 0.01423301600080919,
+          "upper_edge": 0.878940236501849,
+          "count": 4000,
+          "mean_predicted_probability": 0.07086092231475405,
+          "observed_fraud_rate": 0.07825
+        }
+      ]
+    }
+  },
+  "champion": {
+    "model": "logistic_regression",
+    "locked_threshold": 0.07695176904914193,
+    "test_at_locked_threshold": {
+      "threshold": 0.07695176904914193,
+      "true_positive": 210,
+      "false_positive": 799,
+      "true_negative": 38794,
+      "false_negative": 197,
+      "precision": 0.20812685827552033,
+      "recall": 0.515970515970516,
+      "false_positive_rate": 0.020180334907685702,
+      "accuracy": 0.9751,
+      "balanced_accuracy": 0.7478950905314152,
+      "alert_rate": 0.025225
+    },
+    "business_translation_at_test_base_rate": {
+      "transactions_per_day_assumption": 1000000.0,
+      "expected_fraud_per_day": 10175.0,
+      "fraud_caught_per_day": 5250.000000000001,
+      "fraud_missed_per_day": 4924.999999999999,
+      "false_alerts_per_day": 19975.0,
+      "total_alerts_per_day": 25225.0,
+      "alert_precision": 0.20812685827552035
+    },
+    "accuracy_contrast": {
+      "all_legitimate_baseline_accuracy": 0.989825,
+      "champion_accuracy_at_locked_threshold": 0.9751,
+      "note": "At a ~1% fraud rate, predicting every transaction as legitimate is already ~99% accurate while catching no fraud. Accuracy therefore cannot distinguish a useful fraud model from a useless one."
+    },
+    "permutation_importance_test": [
+      {
+        "feature": "amount_zscore_30d",
+        "importance_mean": 0.23067706349460765,
+        "importance_std": 0.005426868643485346
+      },
+      {
+        "feature": "is_new_device",
+        "importance_mean": 0.07458979590303291,
+        "importance_std": 0.00196479120894351
+      },
+      {
+        "feature": "txn_count_1h",
+        "importance_mean": 0.06056882768127372,
+        "importance_std": 0.008498033143633765
+      },
+      {
+        "feature": "device_risk_score",
+        "importance_mean": 0.0512313630246428,
+        "importance_std": 0.004445204234708302
+      },
+      {
+        "feature": "merchant_category",
+        "importance_mean": 0.043805765166974445,
+        "importance_std": 0.006830371599760578
+      },
+      {
+        "feature": "channel",
+        "importance_mean": 0.040534062052032784,
+        "importance_std": 0.006212147746599814
+      },
+      {
+        "feature": "distance_from_home_km",
+        "importance_mean": 0.03315433445272365,
+        "importance_std": 0.0064366464263093575
+      },
+      {
+        "feature": "account_age_days",
+        "importance_mean": 0.028914098043765945,
+        "importance_std": 0.0037170225329356374
+      },
+      {
+        "feature": "failed_attempts_24h",
+        "importance_mean": 0.02334493249318136,
+        "importance_std": 0.0070342170748284635
+      },
+      {
+        "feature": "txn_count_24h",
+        "importance_mean": 0.01554207807163982,
+        "importance_std": 0.0018495718745936227
+      },
+      {
+        "feature": "merchant_risk_score",
+        "importance_mean": 0.010007722828043153,
+        "importance_std": 0.003506859485478059
+      },
+      {
+        "feature": "is_night",
+        "importance_mean": 0.007185897497937477,
+        "importance_std": 0.0028066399089173547
+      },
+      {
+        "feature": "is_international",
+        "importance_mean": 0.006173248058999015,
+        "importance_std": 0.0024489242078918104
+      },
+      {
+        "feature": "customer_avg_amount_30d",
+        "importance_mean": 0.0005263600860677786,
+        "importance_std": 0.0013876167592356814
+      },
+      {
+        "feature": "amount",
+        "importance_mean": 0.00018510363896052652,
+        "importance_std": 9.429170372038188e-05
+      },
+      {
+        "feature": "hour",
+        "importance_mean": 1.1899165386319854e-05,
+        "importance_std": 4.938093913101062e-05
+      }
+    ]
+  }
+}
